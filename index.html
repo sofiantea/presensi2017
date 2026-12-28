@@ -473,10 +473,10 @@
                             class="w-full bg-gray-50 border border-gray-100 rounded-xl p-2 text-xs font-bold outline-none text-gray-600">
                     </div>
                     <div>
-                        <label class="text-[9px] font-bold text-gray-400 uppercase">Pilih Shift</label>
+                        <label class="text-[9px] font-bold text-gray-400 uppercase">Pilih Jadwal</label>
                         <select id="filterShift" onchange="applyLogFilter()"
                             class="w-full bg-gray-50 border border-gray-100 rounded-xl p-2 text-xs font-bold outline-none text-gray-600">
-                            <option value="">Semua Shift</option>
+                            <option value="">Semua Jadwal</option>
                         </select>
                     </div>
                 </div>
@@ -514,7 +514,7 @@
                             <tr class="bg-indigo-950 text-white text-[10px] uppercase tracking-wider">
                                 <th class="py-2.5 px-3 text-left font-bold">No</th>
                                 <th class="py-2.5 px-3 text-left font-bold">Nama</th>
-                                <th class="py-2.5 px-3 text-left font-bold">Jabatan</th>
+                                <th class="py-2.5 px-3 text-left font-bold">Posisi</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Hadir</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Tepat</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Telat</th>
@@ -522,7 +522,7 @@
                                 <th class="py-2.5 px-2 text-center font-bold">Sakit</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Izin</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Cuti</th>
-                                <th class="py-2.5 px-3 text-center font-bold">Lembur</th>
+                                <!-- <th class="py-2.5 px-3 text-center font-bold">Lembur</th> -->
                             </tr>
                         </thead>
                         <tbody id="monthlyRecapBody">
@@ -546,7 +546,7 @@
                                 <th class="py-3 px-3 text-left font-bold">Tanggal</th>
                                 <th class="py-3 px-3 text-left font-bold">Masuk</th>
                                 <th class="py-3 px-3 text-left font-bold">Keluar</th>
-                                <th class="py-3 px-3 text-left font-bold">Shift</th>
+                                <th class="py-3 px-3 text-left font-bold">Jadwal</th>
                                 <th class="py-3 px-3 text-center font-bold">Status</th>
                                 <th class="py-3 px-3 text-center font-bold">Lokasi</th>
                             </tr>
@@ -1600,10 +1600,10 @@
                         <p class="text-[9px] font-bold text-gray-400 uppercase">Sakit / Izin / Cuti</p>
                         <p class="text-lg font-black text-indigo-600">${totals.totalSakit || 0} / ${totals.totalIzin || 0} / ${totals.totalCuti || 0}</p>
                     </div>
-                    <div class="bg-white p-3 rounded-xl border border-gray-100">
-                        <p class="text-[9px] font-bold text-gray-400 uppercase">Total Lembur</p>
-                        <p class="text-sm font-black text-slate-800 mt-1">${escapeHtml(totals.totalLemburLabel || '-')}</p>
-                    </div>
+                    // <div class="bg-white p-3 rounded-xl border border-gray-100">
+                    //     <p class="text-[9px] font-bold text-gray-400 uppercase">Total Lembur</p>
+                    //     <p class="text-sm font-black text-slate-800 mt-1">${escapeHtml(totals.totalLemburLabel || '-')}</p>
+                    // </div>
                 `;
             }
 
@@ -1625,7 +1625,7 @@
                             <td class="py-2.5 px-2 text-center text-gray-700">${item.totalSakit || 0}</td>
                             <td class="py-2.5 px-2 text-center text-gray-700">${item.totalIzin || 0}</td>
                             <td class="py-2.5 px-2 text-center text-gray-700">${item.totalCuti || 0}</td>
-                            <td class="py-2.5 px-3 text-center font-bold text-indigo-600">${escapeHtml(item.totalLemburLabel || '-')}</td>
+                            // <td class="py-2.5 px-3 text-center font-bold text-indigo-600">${escapeHtml(item.totalLemburLabel || '-')}</td>
                         </tr>
                     `;
                 }).join('');
