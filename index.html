@@ -327,8 +327,8 @@
 
                 <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 space-y-3">
                     <div>
-                        <p class="text-[10px] font-black text-indigo-700 uppercase tracking-wider">Hari Kerja Aktif</p>
-                        <p class="text-[10px] text-indigo-500">Pilih hari operasional kantor/instansi.</p>
+                        <p class="text-[10px] font-black text-indigo-700 uppercase tracking-wider">Hari Latihan Aktif</p>
+                        <p class="text-[10px] text-indigo-500">Pilih hari latihan.</p>
                     </div>
                     <div id="activeDaysSelector" class="grid grid-cols-7 gap-1.5"></div>
                     <label class="flex items-center justify-between gap-3 cursor-pointer pt-1">
@@ -340,7 +340,7 @@
                     </label>
                 </div>
 
-                <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4 space-y-3">
+                <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4 space-y-3 hidden">
                     <div>
                         <p class="text-[10px] font-black text-rose-700 uppercase tracking-wider">Daftar Hari Libur / Tanggal Merah</p>
                         <p class="text-[10px] text-rose-500">Tambahkan tanggal merah atau cuti bersama.</p>
@@ -353,7 +353,7 @@
                     <div id="holidayList" class="space-y-2"></div>
                 </div>
 
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 hidden">
                     <label class="flex items-center justify-between gap-3 cursor-pointer">
                         <div>
                             <p class="text-[10px] font-black text-slate-700 uppercase tracking-wider">Mode QR Presensi</p>
@@ -1583,7 +1583,7 @@
             const schedText = (report.schedule && report.schedule.workingDays !== undefined)
                 ? (' • Hari Kerja: ' + report.schedule.workingDays + ' hari' + (report.schedule.holidayDays ? (' • Libur: ' + report.schedule.holidayDays + ' hari') : ''))
                 : '';
-            if (titleEl) titleEl.innerText = 'Periode ' + monthLabel + shiftText + schedText;
+            if (titleEl) titleEl.innerText = 'Periode ' + monthLabel + shiftText ;
 
             const totals = report.totals || {};
             if (statsEl) {
@@ -1958,7 +1958,7 @@
             <p>Periode: ${escapeHtml(monthLabel)}${escapeHtml(shiftText)}</p>
         </div>
         <div class="meta">
-            <span>Total siswa: ${totals.totalPegawai || summary.length} | Total log: ${report.total || 0}${report.schedule ? (' | Hari kerja: ' + report.schedule.workingDays + ' hari' + (report.schedule.holidayDays ? (' | Libur: ' + report.schedule.holidayDays + ' hari') : '')) : ''}</span>
+            <span>Total siswa: ${totals.totalPegawai || summary.length} | Total log: ${report.total || 0}</span>
             <span>Dicetak: ${escapeHtml(report.generatedAt || '-')}</span>
         </div>
         <div class="kpi-grid">
@@ -3238,7 +3238,7 @@
                     isWorkingDay: false,
                     isHoliday: false,
                     title: 'Hari Non-Aktif (' + dayLabels[dow] + ')',
-                    reason: 'Hari ' + dayLabels[dow] + ' bukan hari kerja aktif.'
+                    reason: 'Hari ' + dayLabels[dow] + ' bukan hari latihan.'
                 };
             }
 
@@ -3361,7 +3361,7 @@
                 return showToast('Isi minimal 1 shift dengan jam masuk dan pulang.');
             }
             if (!payload.activeDays.length) {
-                return showToast('Pilih minimal 1 hari kerja aktif.');
+                return showToast('Pilih minimal 1 hari latihan aktif.');
             }
 
             blockHolidayAttendance = payload.blockHolidayAttendance;
