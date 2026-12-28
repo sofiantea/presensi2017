@@ -1490,7 +1490,7 @@
             if (!shiftSelect) return;
 
             var selected = selectedValue || shiftSelect.value || '';
-            shiftSelect.innerHTML = ['<option value="">Semua Shift</option>']
+            shiftSelect.innerHTML = ['<option value="">Semua Jadwal</option>']
                 .concat((options || []).map(function (opt) {
                     var name = String((opt && opt.name) || '').trim();
                     var count = parseInt(opt && opt.count, 10) || 0;
@@ -1640,8 +1640,7 @@
                             <td class="py-2.5 px-2 text-center">${totals.totalMenitTelat || 0}</td>
                             <td class="py-2.5 px-2 text-center">${totals.totalSakit || 0}</td>
                             <td class="py-2.5 px-2 text-center">${totals.totalIzin || 0}</td>
-                            <td class="py-2.5 px-2 text-center">${totals.totalCuti || 0}</td>
-                            <td class="py-2.5 px-3 text-center text-indigo-700">${escapeHtml(totals.totalLemburLabel || '-')}</td>
+                            <td class="py-2.5 px-2 text-center">${totals.totalCuti || 0}</td>                            
                         </tr>
                     `;
                 }
@@ -1649,7 +1648,7 @@
 
             card.classList.remove('hidden');
         }
-
+// <td class="py-2.5 px-3 text-center text-indigo-700">${escapeHtml(totals.totalLemburLabel || '-')}</td>
         function exportMonthlyAttendance(format) {
             if (!user || user.role !== 'admin') return showToast('Fitur export hanya untuk admin.');
             const mode = (format === 'excel') ? 'excel' : 'pdf';
