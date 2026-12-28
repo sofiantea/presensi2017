@@ -116,7 +116,7 @@
             <div class="space-y-4">
                 <div class="relative">
                     <i class="fas fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="tel" id="loginPhone" placeholder="Nomor HP"
+                    <input type="tel" id="loginPhone" placeholder="Nomor Punggung"
                         class="w-full pl-12 pr-4 py-4 bg-gray-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold transition-all">
                 </div>
                 <div class="relative">
@@ -319,8 +319,8 @@
                 </div>
 
                 <div class="flex items-center justify-between px-2">
-                    <h5 class="text-sm font-black text-gray-800">Daftar Shift</h5>
-                    <button onclick="addShiftRow()" class="bg-emerald-50 text-emerald-600 px-3 py-2 rounded-xl text-[10px] font-black">+ Tambah Shift</button>
+                    <h5 class="text-sm font-black text-gray-800">Daftar Jadwal</h5>
+                    <button onclick="addShiftRow()" class="bg-emerald-50 text-emerald-600 px-3 py-2 rounded-xl text-[10px] font-black">+ Tambah Jadwal</button>
                 </div>
 
                 <div id="shiftList" class="space-y-2"></div>
@@ -514,7 +514,7 @@
                             <tr class="bg-indigo-950 text-white text-[10px] uppercase tracking-wider">
                                 <th class="py-2.5 px-3 text-left font-bold">No</th>
                                 <th class="py-2.5 px-3 text-left font-bold">Nama</th>
-                                <th class="py-2.5 px-3 text-left font-bold">Posisi</th>
+                                <th class="py-2.5 px-3 text-left font-bold">Nomor Punggung</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Hadir</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Tepat</th>
                                 <th class="py-2.5 px-2 text-center font-bold">Telat</th>
@@ -649,7 +649,7 @@
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
             <input type="text" id="uJab" placeholder="Jabatan"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
-            <input type="tel" id="uPhone" placeholder="Nomor HP"
+            <input type="tel" id="uPhone" placeholder="Nomor Punggung"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
             <select id="uRole" class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100 font-bold">
                 <option value="pegawai">Siswa</option>
@@ -1618,7 +1618,7 @@
                         <tr class="border-b border-gray-100 hover:bg-slate-50/60">
                             <td class="py-2.5 px-3 font-bold text-gray-500">${item.no}</td>
                             <td class="py-2.5 px-3 font-bold text-gray-800">${escapeHtml(item.nama)}</td>
-                            <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.jabatan)}</td>
+                            <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.nomor_hp)}</td>
                             <td class="py-2.5 px-2 text-center font-black text-emerald-600">${item.totalHadir || 0}</td>
                             <td class="py-2.5 px-2 text-center text-gray-700">${item.tepatWaktu || 0}</td>
                             <td class="py-2.5 px-2 text-center font-bold ${item.totalTelat > 0 ? 'text-amber-600' : 'text-gray-400'}">${item.totalTelat || 0}</td>
@@ -1677,11 +1677,11 @@
             if (typeof XLSX === 'undefined') {
                 // Fallback ke CSV (UTF-8 BOM) jika library SheetJS gagal dimuat.
                 const csvLines = [
-                    ['No', 'Nama', 'Posisi', 'Jadwal', 'Hadir', 'Tepat Waktu', 'Telat (Hari)', 'Total Menit Telat', 'Sakit', 'Izin', 'Cuti']
+                    ['No', 'Nama', 'Nomor Punggung', 'Jadwal', 'Hadir', 'Tepat Waktu', 'Telat (Hari)', 'Total Menit Telat', 'Sakit', 'Izin', 'Cuti']
                 ];
                 summary.forEach(function (item) {
                     csvLines.push([
-                        item.no, item.nama, item.jabatan, item.shift || '-',
+                        item.no, item.nama, item.nomor_hp, item.shift || '-',
                         item.totalHadir || 0, item.tepatWaktu || 0, item.totalTelat || 0,
                         item.totalMenitTelat || 0, item.totalSakit || 0, item.totalIzin || 0,
                         item.totalCuti || 0
@@ -1713,13 +1713,13 @@
                 ['REKAP ABSENSI BULANAN - PERIODE ' + monthLabel.toUpperCase() + (report.shiftFilter ? ' (SHIFT: ' + report.shiftFilter.toUpperCase() + ')' : '')],
                 ['Dicetak: ' + (report.generatedAt || '-')],
                 [],
-                ['No', 'Nama', 'Posisi', 'Shift', 'Hadir', 'Tepat Waktu', 'Telat (Hari)', 'Menit Telat', 'Sakit', 'Izin', 'Cuti']
+                ['No', 'Nama', 'Nomor Punggung', 'Jadwal', 'Hadir', 'Tepat Waktu', 'Telat (Hari)', 'Menit Telat', 'Sakit', 'Izin', 'Cuti']
             ];
             summary.forEach(function (item) {
                 recapAoa.push([
                     item.no,
                     item.nama,
-                    item.jabatan,
+                    item.nomor_hp,
                     item.shift || '-',
                     item.totalHadir || 0,
                     item.tepatWaktu || 0,
@@ -1759,7 +1759,7 @@
 
             // Sheet 2: Log Harian
             const logAoa = [
-                ['No', 'Tanggal', 'Nama', 'Posisi', 'Jam Masuk', 'Jam Keluar', 'Jadwal', 'Status']
+                ['No', 'Tanggal', 'Nama', 'Nomor Punggung', 'Jam Masuk', 'Jam Keluar', 'Jadwal', 'Status']
             ];
             rows.forEach(function (row) {
                 logAoa.push([
@@ -1785,7 +1785,7 @@
 
             // Sheet 3: Izin & Cuti
             const permitAoa = [
-                ['No', 'Tanggal', 'Nama', 'Posisi', 'Jenis', 'Alasan', 'Status Approval', 'Lampiran']
+                ['No', 'Tanggal', 'Nama', 'Nomor Punggung', 'Jenis', 'Alasan', 'Status Approval', 'Lampiran']
             ];
             permits.forEach(function (p) {
                 permitAoa.push([
@@ -1833,7 +1833,7 @@
                     <tr>
                         <td class="tc">${item.no}</td>
                         <td><strong>${escapeHtml(item.nama)}</strong></td>
-                        <td>${escapeHtml(item.jabatan)}</td>
+                        <td>${escapeHtml(item.nomor_hp)}</td>
                         <td class="tc">${item.totalHadir || 0}</td>
                         <td class="tc">${item.tepatWaktu || 0}</td>
                         <td class="tc">${item.totalTelat || 0}</td>
@@ -1983,7 +1983,7 @@
                 <tr>
                     <th>No</th>
                     <th>Nama</th>
-                    <th>Posisi</th>
+                    <th>Nomor Punggung</th>
                     <th>Hadir</th>
                     <th>Tepat</th>
                     <th>Telat</th>
@@ -2005,7 +2005,7 @@
                     <th>No</th>
                     <th>Tanggal</th>
                     <th>Nama</th>
-                    <th>Posisi</th>
+                    <th>Nomor Punggung</th>
                     <th>Jam Masuk</th>
                     <th>Jam Keluar</th>
                     <th>Jadwal</th>
@@ -4428,7 +4428,7 @@
             const password = passEl ? String(passEl.value || '') : '';
 
             if (!phone || !password) {
-                return showKioskResult(false, 'Data Belum Lengkap', 'Masukkan Nomor HP dan Password siswa.');
+                return showKioskResult(false, 'Data Belum Lengkap', 'Masukkan Nomor Punggung dan Password siswa.');
             }
 
             kioskSubmitting = true;
@@ -4452,7 +4452,7 @@
                         if (passEl) passEl.value = '';
                     } else {
                         const empName = (res && res.employeeName) ? res.employeeName : 'Absensi Gagal';
-                        showKioskResult(false, empName, (res && res.message) || 'Nomor HP atau Password salah.');
+                        showKioskResult(false, empName, (res && res.message) || 'Nomor punggung atau Password salah.');
                     }
                 })
                 .withFailureHandler(function () {
