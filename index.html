@@ -1618,7 +1618,7 @@
                         <tr class="border-b border-gray-100 hover:bg-slate-50/60">
                             <td class="py-2.5 px-3 font-bold text-gray-500">${item.no}</td>
                             <td class="py-2.5 px-3 font-bold text-gray-800">${escapeHtml(item.nama)}</td>
-                            <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.jabatan)}</td>
+                            <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.nomor_hp)}</td>
                             <td class="py-2.5 px-2 text-center font-black text-emerald-600">${item.totalHadir || 0}</td>
                             <td class="py-2.5 px-2 text-center text-gray-700">${item.tepatWaktu || 0}</td>
                             <td class="py-2.5 px-2 text-center font-bold ${item.totalTelat > 0 ? 'text-amber-600' : 'text-gray-400'}">${item.totalTelat || 0}</td>
@@ -1681,7 +1681,7 @@
                 ];
                 summary.forEach(function (item) {
                     csvLines.push([
-                        item.no, item.nama, item.jabatan, item.shift || '-',
+                        item.no, item.nama, item.nomor_hp, item.shift || '-',
                         item.totalHadir || 0, item.tepatWaktu || 0, item.totalTelat || 0,
                         item.totalMenitTelat || 0, item.totalSakit || 0, item.totalIzin || 0,
                         item.totalCuti || 0
@@ -1719,7 +1719,7 @@
                 recapAoa.push([
                     item.no,
                     item.nama,
-                    item.jabatan,
+                    item.nomor_hp,
                     item.shift || '-',
                     item.totalHadir || 0,
                     item.tepatWaktu || 0,
@@ -1833,7 +1833,7 @@
                     <tr>
                         <td class="tc">${item.no}</td>
                         <td><strong>${escapeHtml(item.nama)}</strong></td>
-                        <td>${escapeHtml(item.jabatan)}</td>
+                        <td>${escapeHtml(item.nomor_hp)}</td>
                         <td class="tc">${item.totalHadir || 0}</td>
                         <td class="tc">${item.tepatWaktu || 0}</td>
                         <td class="tc">${item.totalTelat || 0}</td>
