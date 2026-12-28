@@ -115,8 +115,8 @@
             </div>
             <div class="space-y-4">
                 <div class="relative">
-                    <i class="fas fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="tel" id="loginPhone" placeholder="Nomor Punggung"
+                    <i class="fas fa-jabatan absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="tel" id="loginjabatan" placeholder="Nomor Punggung"
                         class="w-full pl-12 pr-4 py-4 bg-gray-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold transition-all">
                 </div>
                 <div class="relative">
@@ -649,7 +649,7 @@
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
             <input type="text" id="uJab" placeholder="Jabatan"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
-            <input type="tel" id="uPhone" placeholder="Nomor Punggung"
+            <input type="tel" id="ujabatan" placeholder="Nomor Punggung"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
             <select id="uRole" class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100 font-bold">
                 <option value="pegawai">Siswa</option>
@@ -807,7 +807,7 @@
             <!-- Panel Input Manual (No HP + Password) -->
             <div id="kioskPanelPin" class="hidden bg-slate-900 rounded-3xl p-5 border border-white/10 space-y-3">
                 <p class="text-xs text-slate-300 font-bold">Absen menggunakan akun siswa:</p>
-                <input type="tel" id="kioskPhone" placeholder="Nomor Punggung" class="w-full p-4 bg-slate-800 border border-white/10 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 text-white font-bold">
+                <input type="tel" id="kioskjabatan" placeholder="Nomor Punggung" class="w-full p-4 bg-slate-800 border border-white/10 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 text-white font-bold">
                 <input type="password" id="kioskPassword" placeholder="Password" class="w-full p-4 bg-slate-800 border border-white/10 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 text-white font-bold">
                 <button id="kioskPinSubmitBtn" onclick="submitKioskCredentials()" class="w-full py-4 rounded-2xl bg-indigo-600 text-white font-black text-sm shadow-lg active:scale-95 transition-all">
                     KIRIM ABSENSI KIOS
@@ -1618,7 +1618,7 @@
                         <tr class="border-b border-gray-100 hover:bg-slate-50/60">
                             <td class="py-2.5 px-3 font-bold text-gray-500">${item.no}</td>
                             <td class="py-2.5 px-3 font-bold text-gray-800">${escapeHtml(item.nama)}</td>
-                            <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.phone)}</td>
+                            <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.jabatan)}</td>
                             <td class="py-2.5 px-2 text-center font-black text-emerald-600">${item.totalHadir || 0}</td>
                             <td class="py-2.5 px-2 text-center text-gray-700">${item.tepatWaktu || 0}</td>
                             <td class="py-2.5 px-2 text-center font-bold ${item.totalTelat > 0 ? 'text-amber-600' : 'text-gray-400'}">${item.totalTelat || 0}</td>
@@ -1681,7 +1681,7 @@
                 ];
                 summary.forEach(function (item) {
                     csvLines.push([
-                        item.no, item.nama, item.phone, item.shift || '-',
+                        item.no, item.nama, item.jabatan, item.shift || '-',
                         item.totalHadir || 0, item.tepatWaktu || 0, item.totalTelat || 0,
                         item.totalMenitTelat || 0, item.totalSakit || 0, item.totalIzin || 0,
                         item.totalCuti || 0
@@ -1719,7 +1719,7 @@
                 recapAoa.push([
                     item.no,
                     item.nama,
-                    item.phone,
+                    item.jabatan,
                     item.shift || '-',
                     item.totalHadir || 0,
                     item.tepatWaktu || 0,
@@ -1833,7 +1833,7 @@
                     <tr>
                         <td class="tc">${item.no}</td>
                         <td><strong>${escapeHtml(item.nama)}</strong></td>
-                        <td>${escapeHtml(item.phone)}</td>
+                        <td>${escapeHtml(item.jabatan)}</td>
                         <td class="tc">${item.totalHadir || 0}</td>
                         <td class="tc">${item.tepatWaktu || 0}</td>
                         <td class="tc">${item.totalTelat || 0}</td>
@@ -2049,11 +2049,11 @@
 
         /** LOGIN & LOGOUT */
         function handleLogin() {
-            const phone = document.getElementById('loginPhone').value;
+            const jabatan = document.getElementById('loginjabatan').value;
             const pass = document.getElementById('loginPass').value;
             const btn = document.getElementById('btnLogin');
 
-            if (!phone || !pass) return showToast("Harap isi semua bidang!");
+            if (!jabatan || !pass) return showToast("Harap isi semua bidang!");
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
 
             google.script.run
@@ -2072,7 +2072,7 @@
                     showToast("Gagal terhubung ke server");
                     btn.innerHTML = 'MASUK SEKARANG';
                 })
-                .checkLogin(phone, pass);
+                .checkLogin(jabatan, pass);
         }
 
         function handleLogout() {
@@ -2080,7 +2080,7 @@
             user = null;
             document.getElementById('app').classList.add('hidden');
             document.getElementById('loginScreen').classList.remove('hidden');
-            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginjabatan').value = '';
             document.getElementById('loginPass').value = '';
             document.getElementById('nav-setting').classList.add('hidden');
             document.getElementById('nav-pegawai').classList.add('hidden');
@@ -3560,11 +3560,11 @@
         }
 
         /** CRUD PEGAWAI */
-        function openUserModal(id = '', nama = '', jab = '', phone = '', role = 'pegawai', pass = '', shift = '', attendanceMode = 'normal') {
+        function openUserModal(id = '', nama = '', jab = '', jabatan = '', role = 'pegawai', pass = '', shift = '', attendanceMode = 'normal') {
             document.getElementById('editId').value = id;
             document.getElementById('uNama').value = nama;
             document.getElementById('uJab').value = jab;
-            document.getElementById('uPhone').value = phone;
+            document.getElementById('ujabatan').value = jabatan;
             document.getElementById('uRole').value = role;
             document.getElementById('uPass').value = pass;
             renderUserShiftOptions();
@@ -3583,13 +3583,13 @@
                 id: document.getElementById('editId').value,
                 nama: document.getElementById('uNama').value,
                 jabatan: document.getElementById('uJab').value,
-                phone: document.getElementById('uPhone').value,
+                jabatan: document.getElementById('ujabatan').value,
                 role: document.getElementById('uRole').value,
                 password: document.getElementById('uPass').value,
                 shift: document.getElementById('uShift').value || '',
                 attendanceMode: document.getElementById('uAttendanceMode').value || 'normal'
             };
-            if (!data.nama || !data.phone) return showToast("Nama & HP wajib diisi!");
+            if (!data.nama || !data.jabatan) return showToast("Nama & HP wajib diisi!");
             showToast("Menyimpan data...");
             const func = data.id ? 'editUser' : 'addUser';
             google.script.run
@@ -4421,13 +4421,13 @@
 
         function submitKioskCredentials() {
             if (kioskSubmitting) return;
-            const phoneEl = document.getElementById('kioskPhone');
+            const jabatanEl = document.getElementById('kioskjabatan');
             const passEl = document.getElementById('kioskPassword');
             const btn = document.getElementById('kioskPinSubmitBtn');
-            const phone = phoneEl ? String(phoneEl.value || '').trim() : '';
+            const jabatan = jabatanEl ? String(jabatanEl.value || '').trim() : '';
             const password = passEl ? String(passEl.value || '') : '';
 
-            if (!phone || !password) {
+            if (!jabatan || !password) {
                 return showKioskResult(false, 'Data Belum Lengkap', 'Masukkan Nomor Punggung dan Password siswa.');
             }
 
@@ -4448,7 +4448,7 @@
                         const empName = res.employeeName || 'Pegawai';
                         showKioskResult(true, empName, res.message || 'Absensi Kios Berhasil!');
                         pushKioskRecentLog(empName, kioskAttType, res.serverTime || '', true, res.message || 'Berhasil');
-                        if (phoneEl) phoneEl.value = '';
+                        if (jabatanEl) jabatanEl.value = '';
                         if (passEl) passEl.value = '';
                     } else {
                         const empName = (res && res.employeeName) ? res.employeeName : 'Absensi Gagal';
@@ -4463,7 +4463,7 @@
                     }
                     showKioskResult(false, 'Gangguan Koneksi', 'Gagal mengirim data absensi ke server.');
                 })
-                .submitKioskAttendanceByCredentials(user.id, kioskAttType, phone, password);
+                .submitKioskAttendanceByCredentials(user.id, kioskAttType, jabatan, password);
         }
 
         function showKioskResult(isSuccess, title, message) {
