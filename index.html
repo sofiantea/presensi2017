@@ -203,7 +203,7 @@
 
         <!-- TAB: SETTING (GPS Kantor) -->
         <main id="tab-setting" class="tab-content p-6 space-y-6">
-            <h2 class="text-2xl font-black text-gray-900">Setting Kantor</h2>
+            <h2 class="text-2xl font-black text-gray-900">Setting tempat latihan</h2>
 
             <!-- Stats Grid -->
             <div class="grid grid-cols-2 gap-3">
@@ -220,7 +220,7 @@
             <!-- Lokasi Kantor -->
             <div class="bg-slate-900 p-6 rounded-[2.5rem] text-white shadow-xl">
                 <div class="flex justify-between items-center mb-4 px-2">
-                    <h4 class="font-bold text-[10px] uppercase tracking-widest text-indigo-400">Titik Kantor & Radius
+                    <h4 class="font-bold text-[10px] uppercase tracking-widest text-indigo-400">Titik  & Radius
                     </h4>
                 </div>
                 <div id="admin-map"></div>
@@ -2489,7 +2489,7 @@
             }
             attType = type;
             const nearestOffice = getNearestOfficePoint(currentLoc.lat, currentLoc.lng);
-            if (!nearestOffice || nearestOffice.dist > nearestOffice.point.rad) return showToast("Gagal: Anda berada di luar radius semua titik kantor!");
+            if (!nearestOffice || nearestOffice.dist > nearestOffice.point.rad) return showToast("Gagal: Anda berada di luar radius semua titik latihan!");
 
             var qrMode = shouldUseQrAttendance();
             if (qrMode === null) return;
@@ -3955,7 +3955,7 @@
         }
 
         function deleteOfficePoint(index) {
-            if ((office.points || []).length <= 1) return showToast('Minimal satu titik kantor harus tersedia.');
+            if ((office.points || []).length <= 1) return showToast('Minimal satu titik harus tersedia.');
             office.points.splice(index, 1);
             if (selectedOfficeIndex >= office.points.length) selectedOfficeIndex = office.points.length - 1;
             syncSelectedOfficeState();
@@ -4013,6 +4013,8 @@
             const pFile = document.getElementById('pFile').files[0];
             const btn = document.getElementById('btnSubmitPermit');
 
+            showToast(pFile.name);
+            
             if (!pDate || !pReason) return showToast("Tanggal & Alasan wajib diisi!");
             if (!pFile) return showToast("Wajib melampirkan file/foto bukti!");
 
