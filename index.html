@@ -116,7 +116,7 @@
             <div class="space-y-4">
                 <div class="relative">
                     <i class="fas fa-jabatan absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="tel" id="loginjabatan" placeholder="Nomor Punggung"
+                    <input type="tel" id="loginjabatan" placeholder="NISN"
                         class="w-full pl-12 pr-4 py-4 bg-gray-100 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold transition-all">
                 </div>
                 <div class="relative">
@@ -533,7 +533,7 @@
                         <tfoot id="monthlyRecapFoot"></tfoot>
                     </table>
                 </div>
-                <p class="px-4 py-2 text-[10px] text-gray-400">*Kolom Sakit, Izin, dan Cuti menghitung pengajuan yang sudah berstatus Disetujui.</p>
+                <!-- <p class="px-4 py-2 text-[10px] text-gray-400">*Kolom Sakit, Izin, dan Cuti menghitung pengajuan yang sudah berstatus Disetujui.</p> -->
             </div>
 
             <!-- Tabel Log Absensi -->
@@ -647,9 +647,9 @@
             <input type="hidden" id="editId">
             <input type="text" id="uNama" placeholder="Nama Lengkap"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
-            <input type="text" id="uJab" placeholder="Jabatan"
+            <input type="text" id="uJab" placeholder="Nomor Punggung"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
-            <input type="tel" id="ujabatan" placeholder="Nomor Punggung"
+            <input type="tel" id="ujabatan" placeholder="NISN"
                 class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100">
             <select id="uRole" class="w-full p-4 bg-gray-50 rounded-2xl outline-none ring-1 ring-gray-100 font-bold">
                 <option value="pegawai">Siswa</option>
@@ -4428,7 +4428,7 @@
             const password = passEl ? String(passEl.value || '') : '';
 
             if (!jabatan || !password) {
-                return showKioskResult(false, 'Data Belum Lengkap', 'Masukkan Nomor Punggung dan Password siswa.');
+                return showKioskResult(false, 'Data Belum Lengkap', 'Masukkan NISN dan Password siswa.');
             }
 
             kioskSubmitting = true;
@@ -4452,7 +4452,7 @@
                         if (passEl) passEl.value = '';
                     } else {
                         const empName = (res && res.employeeName) ? res.employeeName : 'Absensi Gagal';
-                        showKioskResult(false, empName, (res && res.message) || 'Nomor punggung atau Password salah.');
+                        showKioskResult(false, empName, (res && res.message) || 'NISN atau Password salah.');
                     }
                 })
                 .withFailureHandler(function () {
